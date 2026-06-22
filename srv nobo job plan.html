@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nobo Kishoraloy - Pro Job Prep Matrix</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #030712;
+            color: #cdd6f4;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Heading Top Container Styling */
+        .top-container {
+            border: 1px solid #111e30;
+            background-color: #090f1c;
+            padding: 30px 20px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .top-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            color: #00f0ff;
+            letter-spacing: 0.5px;
+            margin: 0 0 6px 0;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+        .top-subtitle {
+            font-size: 13px;
+            color: #70849e;
+            margin: 0 0 14px 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .top-badge {
+            display: inline-block;
+            font-size: 12px;
+            color: #d1b6ff;
+            font-weight: 600;
+            border: 1px solid #4f367c;
+            background-color: #161224;
+            padding: 4px 20px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Desktop Table View */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #070c17;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #111e30;
+        }
+        th {
+            background-color: #0b1324;
+            color: #00f0ff;
+            font-family: 'Courier New', Courier, monospace;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 16px 14px;
+            border: 1px solid #111e30;
+            text-align: left;
+        }
+        td {
+            padding: 14px 14px;
+            border: 1px solid #111e30;
+            vertical-align: middle;
+        }
+        tr:nth-child(even) { background-color: #090f1c; }
+        tr:nth-child(odd) { background-color: #060a14; }
+        
+        .col-day {
+            font-family: 'Courier New', Courier, monospace;
+            color: #a5b4fc;
+            font-weight: bold;
+        }
+        
+        /* Premium High-Contrast Styling for Date */
+        .col-date {
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #ffffff !important;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 4px;
+            padding: 4px 8px;
+            display: inline-block;
+        }
+        
+        /* GK Subject Yellowish Gold */
+        .col-gk, .gk-text {
+            color: #facc15 !important;
+            font-weight: 600;
+        }
+        
+        /* Status Badges */
+        .status-exam {
+            color: #ff4a4a;
+            font-weight: bold;
+            background: rgba(255, 74, 74, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 74, 74, 0.25);
+            display: inline-block;
+        }
+        .status-practice {
+            color: #22c55e;
+            font-weight: bold;
+            background: rgba(34, 197, 94, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            display: inline-block;
+        }
+        .empty-cell {
+            color: #475569;
+        }
+
+        /* Mobile View Cards Layout */
+        .mobile-cards-container {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .table-container {
+                display: none;
+            }
+            
+            .mobile-cards-container {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .card {
+                background-color: #0b1324;
+                border: 1px solid #1e293b;
+                border-left: 4px solid #38bdf8;
+                border-radius: 12px;
+                padding: 16px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            }
+            
+            .card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid #1e293b;
+                padding-bottom: 12px;
+                margin-bottom: 12px;
+            }
+            
+            .card-badge {
+                background-color: #162238;
+                color: #00f0ff;
+                font-family: 'Courier New', Courier, monospace;
+                font-weight: 800;
+                font-size: 12px;
+                padding: 4px 12px;
+                border-radius: 4px;
+                text-transform: uppercase;
+            }
+            
+            .card-date {
+                color: #ffffff;
+                font-weight: 700;
+                font-family: system-ui, -apple-system, sans-serif;
+                font-size: 14px;
+                background: rgba(255, 255, 255, 0.05);
+                padding: 2px 6px;
+                border-radius: 4px;
+            }
+            
+            .card-row {
+                display: flex;
+                margin-bottom: 8px;
+                font-size: 14px;
+            }
+            .card-row:last-child {
+                margin-bottom: 0;
+            }
+            
+            .card-label {
+                width: 90px;
+                color: #64748b;
+                font-family: system-ui, -apple-system, sans-serif;
+                font-weight: 700;
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            
+            .card-value {
+                flex: 1;
+                color: #e2e8f0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Section -->
+    <div class="top-container">
+        <div class="top-title">Nobo Kishoraloy</div>
+        <div class="top-subtitle">COMMUNITY OF JOB HUNTERS</div>
+        <div class="top-badge">2 Months Pro Plan</div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. DESKTOP TABLE VIEW                      -->
+    <!-- ========================================== -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Day No.</th>
+                    <th>Date</th>
+                    <th>English</th>
+                    <th>Math</th>
+                    <th>GK</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-day">The day - 1</td><td><span class="col-date">16 Jun 2026</span></td><td><span class="empty-cell">--</span></td><td>ব্যাসিক-১</td><td class="col-gk">Part 1</td></tr>
+                <tr><td class="col-day">The day - 2</td><td><span class="col-date">17 Jun 2026</span></td><td><span class="empty-cell">--</span></td><td>ব্যাসিক-২</td><td class="col-gk">Part 1</td></tr>
+                <tr><td class="col-day">The day - 3</td><td><span class="col-date">18 Jun 2026</span></td><td><span class="empty-cell">--</span></td><td>ব্যাসিক-৩</td><td class="col-gk">Part 2</td></tr>
+                <tr><td class="col-day">The day - 4</td><td><span class="col-date">19 Jun 2026</span></td><td>Noun Basic</td><td>ব্যাসিক-৪</td><td class="col-gk">Part 3</td></tr>
+                <tr><td class="col-day">The day - 5</td><td><span class="col-date">20 Jun 2026</span></td><td>Noun Basic</td><td>ব্যাসিক-৫</td><td class="col-gk">Part 4</td></tr>
+                <tr><td class="col-day">The day - 6</td><td><span class="col-date">21 Jun 2026</span></td><td>Noun Basic</td><td>শতকরা-১</td><td class="col-gk">Part 5</td></tr>
+                <tr><td class="col-day">The day - 7</td><td><span class="col-date">22 Jun 2026</span></td><td>Noun Basic</td><td>শতকরা-২</td><td class="col-gk">Part 6</td></tr>
+                <tr><td class="col-day">The day - 8</td><td><span class="col-date">23 Jun 2026</span></td><td>Noun Basic</td><td>শতকরা-৩</td><td class="col-gk">Part 7</td></tr>
+                <tr><td class="col-day">The day - 9</td><td><span class="col-date">24 Jun 2026</span></td><td><span class="status-practice">Noun Practice</span></td><td>শতকরা-৪</td><td class="col-gk">Part 8</td></tr>
+                <tr><td class="col-day">The day - 10</td><td><span class="col-date">25 Jun 2026</span></td><td><span class="status-practice">Noun Practice</span></td><td>শতকরা-৫</td><td class="col-gk">Part 8</td></tr>
+                <tr><td class="col-day">The day - 11</td><td><span class="col-date">26 Jun 2026</span></td><td><span class="status-practice">Noun Practice</span></td><td><span class="status-practice">শতকরা প্র্যাকটিস</span></td><td class="col-gk">Part 9</td></tr>
+                <tr><td class="col-day">The day - 12</td><td><span class="col-date">27 Jun 2026</span></td><td><span class="status-exam">Noun Exam</span></td><td><span class="status-practice">শতকরা প্র্যাকটিস</span></td><td class="col-gk">Part 9</td></tr>
+                <tr><td class="col-day">The day - 13</td><td><span class="col-date">28 Jun 2026</span></td><td>Number Basic</td><td><span class="status-practice">শতকরা প্র্যাকটিস</span></td><td class="col-gk">Part 10</td></tr>
+                <tr><td class="col-day">The day - 14</td><td><span class="col-date">29 Jun 2026</span></td><td>Number Basic</td><td><span class="status-practice">শতকরা প্র্যাকটিস</span></td><td class="col-gk">Part 10</td></tr>
+                <tr><td class="col-day">The day - 15</td><td><span class="col-date">30 Jun 2026</span></td><td><span class="status-practice">Number Practice</span></td><td><span class="status-exam">শতকরা এক্সাম</span></td><td class="col-gk">Part 11</td></tr>
+                <tr><td class="col-day">The day - 16</td><td><span class="col-date">01 Jul 2026</span></td><td><span class="status-practice">Number Practice</span></td><td>লাভ-ক্ষতি-১</td><td class="col-gk">Part 12</td></tr>
+                <tr><td class="col-day">The day - 17</td><td><span class="col-date">02 Jul 2026</span></td><td><span class="status-exam">Number Exam</span></td><td>লাভ-ক্ষতি-২</td><td class="col-gk">Part 13</td></tr>
+                <tr><td class="col-day">The day - 18</td><td><span class="col-date">03 Jul 2026</span></td><td>Gender Basic</td><td>লাভ-ক্ষতি-৩</td><td class="col-gk">Part 14</td></tr>
+                <tr><td class="col-day">The day - 19</td><td><span class="col-date">04 Jul 2026</span></td><td>Gender Basic</td><td>লাভ-ক্ষতি-৪</td><td class="col-gk">Part 14</td></tr>
+                <tr><td class="col-day">The day - 20</td><td><span class="col-date">05 Jul 2026</span></td><td><span class="status-practice">Gender Practice</span></td><td>লাভ-ক্ষতি-৫</td><td class="col-gk">Part 15</td></tr>
+                <tr><td class="col-day">The day - 21</td><td><span class="col-date">06 Jul 2026</span></td><td><span class="status-practice">Gender Practice</span></td><td><span class="status-practice">লাভ-ক্ষতি প্রাকটিস</span></td><td class="col-gk">Part 15</td></tr>
+                <tr><td class="col-day">The day - 22</td><td><span class="col-date">07 Jul 2026</span></td><td><span class="status-exam">Gender Exam</span></td><td><span class="status-practice">লাভ-ক্ষতি প্রাকটিস</span></td><td class="col-gk">Part 16</td></tr>
+                <tr><td class="col-day">The day - 23</td><td><span class="col-date">08 Jul 2026</span></td><td>Pronoun Basic</td><td><span class="status-practice">লাভ-ক্ষতি প্রাকটিস</span></td><td class="col-gk">Part 17</td></tr>
+                <tr><td class="col-day">The day - 24</td><td><span class="col-date">09 Jul 2026</span></td><td>Pronoun Basic</td><td><span class="status-practice">লাভ-ক্ষতি প্রাকটিস</span></td><td class="col-gk">Part 18</td></tr>
+                <tr><td class="col-day">The day - 25</td><td><span class="col-date">10 Jul 2026</span></td><td>Pronoun Basic</td><td><span class="status-exam">লাভ-ক্ষতি পরীক্ষা</span></td><td class="col-gk">Part 18</td></tr>
+                <tr><td class="col-day">The day - 26</td><td><span class="col-date">11 Jul 2026</span></td><td>Pronoun Basic</td><td>মুনাফা-১</td><td class="col-gk">Part 19</td></tr>
+                <tr><td class="col-day">The day - 27</td><td><span class="col-date">12 Jul 2026</span></td><td><span class="status-practice">Pronoun Practice</span></td><td>মুনাফা-২</td><td class="col-gk">Part 19</td></tr>
+                <tr><td class="col-day">The day - 28</td><td><span class="col-date">13 Jul 2026</span></td><td><span class="status-practice">Pronoun Practice</span></td><td>মুনাফা-৩</td><td class="col-gk">Part 20</td></tr>
+                <tr><td class="col-day">The day - 29</td><td><span class="col-date">14 Jul 2026</span></td><td><span class="status-practice">Pronoun Practice</span></td><td>মুনাফা-৪</td><td class="col-gk">Part 20</td></tr>
+                <tr><td class="col-day">The day - 30</td><td><span class="col-date">15 Jul 2026</span></td><td><span class="status-practice">Pronoun Practice</span></td><td>মুনাফা-৫</td><td class="col-gk">Part 21</td></tr>
+                <tr><td class="col-day">The day - 31</td><td><span class="col-date">16 Jul 2026</span></td><td><span class="status-exam">Pronoun Exam</span></td><td><span class="status-practice">মুনাফা প্র্যাকটিস</span></td><td class="col-gk">Part 21</td></tr>
+                <tr><td class="col-day">The day - 32</td><td><span class="col-date">17 Jul 2026</span></td><td>Verb Basic</td><td><span class="status-practice">মুনাফা প্র্যাকটিস</span></td><td class="col-gk">Part 22</td></tr>
+                <tr><td class="col-day">The day - 33</td><td><span class="col-date">18 Jul 2026</span></td><td>Verb Basic</td><td><span class="status-practice">মুনাফা প্র্যাকটিস</span></td><td class="col-gk">Part 22</td></tr>
+                <tr><td class="col-day">The day - 34</td><td><span class="col-date">19 Jul 2026</span></td><td>Verb Basic</td><td><span class="status-practice">মুনাফা প্র্যাকটিস</span></td><td class="col-gk">Part 23</td></tr>
+                <tr><td class="col-day">The day - 35</td><td><span class="col-date">20 Jul 2026</span></td><td>Verb Basic</td><td><span class="status-exam">মুনাফা এক্সাম</span></td><td class="col-gk">Part 24</td></tr>
+                <tr><td class="col-day">The day - 36</td><td><span class="col-date">21 Jul 2026</span></td><td>Verb Basic</td><td>ল.সা.গু.-১</td><td class="col-gk">Part 24</td></tr>
+                <tr><td class="col-day">The day - 37</td><td><span class="col-date">22 Jul 2026</span></td><td><span class="status-practice">Verb Practice</span></td><td>ল.সা.গু.-২</td><td class="col-gk">Part 25</td></tr>
+                <tr><td class="col-day">The day - 38</td><td><span class="col-date">23 Jul 2026</span></td><td><span class="status-practice">Verb Practice</span></td><td>ল.সা.গু.-৩</td><td class="col-gk">Part 26</td></tr>
+                <tr><td class="col-day">The day - 39</td><td><span class="col-date">24 Jul 2026</span></td><td><span class="status-practice">Verb Practice</span></td><td>ল.সা.গু.-৪</td><td class="col-gk">Part 26</td></tr>
+                <tr><td class="col-day">The day - 40</td><td><span class="col-date">25 Jun 2026</span></td><td><span class="status-practice">Verb Practice</span></td><td><span class="status-practice">ল.সা.গু. প্র্যাকটিস</span></td><td class="col-gk">Part 27</td></tr>
+                <tr><td class="col-day">The day - 41</td><td><span class="col-date">26 Jul 2026</span></td><td><span class="status-exam">Verb Exam</span></td><td><span class="status-practice">ল.সা.গু. প্র্যাকটিস</span></td><td class="col-gk">Part 27</td></tr>
+                <tr><td class="col-day">The day - 42</td><td><span class="col-date">27 Jul 2026</span></td><td>Adjective Basic</td><td><span class="status-practice">ল.সা.গু. প্র্যাকটিস</span></td><td class="col-gk">Part 28</td></tr>
+                <tr><td class="col-day">The day - 43</td><td><span class="col-date">28 Jul 2026</span></td><td>Adjective Basic</td><td><span class="status-practice">ল.সা.গু. প্র্যাকটিস</span></td><td class="col-gk">Part 29</td></tr>
+                <tr><td class="col-day">The day - 44</td><td><span class="col-date">29 Jul 2026</span></td><td>Adjective Basic</td><td><span class="status-exam">ল.সা.গু. পরীক্ষা</span></td><td class="col-gk">Part 29</td></tr>
+                <tr><td class="col-day">The day - 45</td><td><span class="col-date">30 Jul 2026</span></td><td>Adjective Basic</td><td>অনুপাত-১</td><td class="col-gk">Part 30</td></tr>
+                <tr><td class="col-day">The day - 46</td><td><span class="col-date">31 Jul 2026</span></td><td>Adjective Basic</td><td>অনুপাত-২</td><td class="col-gk">Part 30</td></tr>
+                <tr><td class="col-day">The day - 47</td><td><span class="col-date">01 Aug 2026</span></td><td><span class="status-practice">Adjective Practice</span></td><td>অনুপাত-৩</td><td class="col-gk">Part 31</td></tr>
+                <tr><td class="col-day">The day - 48</td><td><span class="col-date">02 Aug 2026</span></td><td><span class="status-practice">Adjective Practice</span></td><td><span class="status-practice">অনুপাত প্র্যাকটিস</span></td><td class="col-gk">Part 32</td></tr>
+                <tr><td class="col-day">The day - 49</td><td><span class="col-date">03 Aug 2026</span></td><td><span class="status-practice">Adjective Practice</span></td><td><span class="status-practice">অনুপাত প্র্যাকটিস</span></td><td class="col-gk">Part 33</td></tr>
+                <tr><td class="col-day">The day - 50</td><td><span class="col-date">04 Aug 2026</span></td><td><span class="status-practice">Adjective Practice</span></td><td><span class="status-practice">অনুপাত প্র্যাকটিস</span></td><td class="col-gk">Part 34</td></tr>
+                <tr><td class="col-day">The day - 51</td><td><span class="col-date">05 Aug 2026</span></td><td><span class="status-exam">Adjective Exam</span></td><td><span class="status-practice">অনুপাত প্র্যাকটিস</span></td><td class="col-gk">Part 35</td></tr>
+                <tr><td class="col-day">The day - 52</td><td><span class="col-date">06 Aug 2026</span></td><td>Article Basic</td><td><span class="status-exam">অনুপাত পরীক্ষা</span></td><td class="col-gk">Part 35</td></tr>
+                <tr><td class="col-day">The day - 53</td><td><span class="col-date">07 Aug 2026</span></td><td>Article Basic</td><td>গড়-১</td><td class="col-gk">Part 36</td></tr>
+                <tr><td class="col-day">The day - 54</td><td><span class="col-date">08 Aug 2026</span></td><td><span class="status-practice">Article Practice</span></td><td>গড়-২</td><td class="col-gk">Part 36</td></tr>
+                <tr><td class="col-day">The day - 55</td><td><span class="col-date">09 Aug 2026</span></td><td><span class="status-practice">Article Practice</span></td><td><span class="status-practice">গড় প্র্যাকটিস</span></td><td class="col-gk">Part 37</td></tr>
+                <tr><td class="col-day">The day - 56</td><td><span class="col-date">10 Aug 2026</span></td><td><span class="status-exam">Article Exam</span></td><td><span class="status-practice">গড় প্র্যাকটিস</span></td><td class="col-gk">Part 37</td></tr>
+                <tr><td class="col-day">The day - 57</td><td><span class="col-date">11 Aug 2026</span></td><td>Adverb Basic</td><td><span class="status-practice">গড় প্র্যাকটিস</span></td><td class="col-gk">Part 38</td></tr>
+                <tr><td class="col-day">The day - 58</td><td><span class="col-date">12 Aug 2026</span></td><td>Adverb Basic</td><td><span class="status-exam">গড় পরীক্ষা</span></td><td class="col-gk">Banglar Itishah <br>+ Prachin Juge Bangla</td></tr>
+                <tr><td class="col-day">The day - 59</td><td><span class="col-date">13 Aug 2026</span></td><td>Adverb Basic</td><td>মিশ্রন-১</td><td class="col-gk">Upomohadeshe <br>Muslim Shashon</td></tr>
+                <tr><td class="col-day">The day - 60</td><td><span class="col-date">14 Aug 2026</span></td><td><span class="status-practice">Adverb Practice</span></td><td><span class="status-practice">মিশ্রণ প্র্যাকটিস</span></td><td class="col-gk">British Amole<br>Bangla</td></tr>
+                <tr><td class="col-day">The day - 61</td><td><span class="col-date">15 Aug 2026</span></td><td><span class="status-practice">Adverb Practice</span></td><td><span class="status-practice">মিশ্রণ প্র্যাকটিস</span></td><td class="col-gk">Pakishthani Amol</td></tr>
+                <tr><td class="col-day">The day - 62</td><td><span class="col-date">16 Aug 2026</span></td><td><span class="status-exam">Adverb Exam</span></td><td><span class="status-exam">মিশ্রণ পরীক্ষা</span></td><td class="col-gk">Muktijuddho</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. MOBILE CARD VIEW                      -->
+    <!-- ========================================== -->
+    <div class="mobile-cards-container">
+        
+        <!-- Day 1 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 1</div>
+                <div class="card-date">16 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">ব্যাসিক-১</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 1</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="empty-cell">--</span></div></div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 2</div>
+                <div class="card-date">17 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">ব্যাসিক-২</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 1</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="empty-cell">--</span></div></div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 3</div>
+                <div class="card-date">18 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">ব্যাসিক-৩</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 2</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="empty-cell">--</span></div></div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 4</div>
+                <div class="card-date">19 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">ব্যাসিক-৪</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 3</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Noun Basic</div></div>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 5</div>
+                <div class="card-date">20 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">ব্যাসিক-৫</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 4</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Noun Basic</div></div>
+        </div>
+
+        <!-- Day 6 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 6</div>
+                <div class="card-date">21 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">শতকরা-১</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 5</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Noun Basic</div></div>
+        </div>
+
+        <!-- Day 7 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 7</div>
+                <div class="card-date">22 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">শতকরা-২</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 6</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Noun Basic</div></div>
+        </div>
+
+        <!-- Day 8 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 8</div>
+                <div class="card-date">23 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">শতকরা-৩</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 7</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Noun Basic</div></div>
+        </div>
+
+        <!-- Day 9 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 9</div>
+                <div class="card-date">24 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">শতকরা-৪</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 8</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Noun Practice</span></div></div>
+        </div>
+
+        <!-- Day 10 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 10</div>
+                <div class="card-date">25 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">শতকরা-৫</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 8</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Noun Practice</span></div></div>
+        </div>
+
+        <!-- Day 11 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 11</div>
+                <div class="card-date">26 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">শতকরা প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 9</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Noun Practice</span></div></div>
+        </div>
+
+        <!-- Day 12 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 12</div>
+                <div class="card-date">27 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">শতকরা প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 9</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-exam">Noun Exam</span></div></div>
+        </div>
+
+        <!-- Day 13 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 13</div>
+                <div class="card-date">28 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">শতকরা প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 10</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Number Basic</div></div>
+        </div>
+
+        <!-- Day 14 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 14</div>
+                <div class="card-date">29 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">শতকরা প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 10</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Number Basic</div></div>
+        </div>
+
+        <!-- Day 15 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 15</div>
+                <div class="card-date">30 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-exam">শতকরা এক্সাম</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 11</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Number Practice</span></div></div>
+        </div>
+
+        <!-- Day 16 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 16</div>
+                <div class="card-date">01 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">লাভ-ক্ষতি-১</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 12</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Number Practice</span></div></div>
+        </div>
+
+        <!-- Day 17 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 17</div>
+                <div class="card-date">02 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">লাভ-ক্ষতি-২</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 13</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-exam">Number Exam</span></div></div>
+        </div>
+
+        <!-- Day 18 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 18</div>
+                <div class="card-date">03 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">লাভ-ক্ষতি-৩</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 14</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Gender Basic</div></div>
+        </div>
+
+        <!-- Day 19 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 19</div>
+                <div class="card-date">04 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">লাভ-ক্ষতি-৪</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 14</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Gender Basic</div></div>
+        </div>
+
+        <!-- Day 20 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 20</div>
+                <div class="card-date">05 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">লাভ-ক্ষতি-৫</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 15</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Gender Practice</span></div></div>
+        </div>
+
+        <!-- Day 21 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 21</div>
+                <div class="card-date">06 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">লাভ-ক্ষতি প্রাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 15</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Gender Practice</span></div></div>
+        </div>
+
+        <!-- Day 22 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 22</div>
+                <div class="card-date">07 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">লাভ-ক্ষতি প্রাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 16</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-exam">Gender Exam</span></div></div>
+        </div>
+
+        <!-- Day 23 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 23</div>
+                <div class="card-date">08 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">লাভ-ক্ষতি প্রাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 17</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Pronoun Basic</div></div>
+        </div>
+
+        <!-- Day 24 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 24</div>
+                <div class="card-date">09 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">লাভ-ক্ষতি প্রাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 18</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Pronoun Basic</div></div>
+        </div>
+
+        <!-- Day 25 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 25</div>
+                <div class="card-date">10 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-exam">লাভ-ক্ষতি পরীক্ষা</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 18</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Pronoun Basic</div></div>
+        </div>
+
+        <!-- Day 26 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 26</div>
+                <div class="card-date">11 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">মুনাফা-১</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 19</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Pronoun Basic</div></div>
+        </div>
+
+        <!-- Day 27 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 27</div>
+                <div class="card-date">12 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">মুনাফা-২</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 19</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Pronoun Practice</span></div></div>
+        </div>
+
+        <!-- Day 28 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 28</div>
+                <div class="card-date">13 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">মুনাফা-৩</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 20</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Pronoun Practice</span></div></div>
+        </div>
+
+        <!-- Day 29 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 29</div>
+                <div class="card-date">14 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">মুনাফা-৪</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 20</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Pronoun Practice</span></div></div>
+        </div>
+
+        <!-- Day 30 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 30</div>
+                <div class="card-date">15 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">মুনাফা-৫</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 21</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Pronoun Practice</span></div></div>
+        </div>
+
+        <!-- Day 31 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 31</div>
+                <div class="card-date">16 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">মুনাফা প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 21</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-exam">Pronoun Exam</span></div></div>
+        </div>
+
+        <!-- Day 32 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 32</div>
+                <div class="card-date">17 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">মুনাফা প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 22</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Verb Basic</div></div>
+        </div>
+
+        <!-- Day 33 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 33</div>
+                <div class="card-date">18 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">মুনাফা প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 22</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Verb Basic</div></div>
+        </div>
+
+        <!-- Day 34 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 34</div>
+                <div class="card-date">19 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">মুনাফা প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 23</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Verb Basic</div></div>
+        </div>
+
+        <!-- Day 35 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 35</div>
+                <div class="card-date">20 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-exam">মুনাফা এক্সাম</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 24</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Verb Basic</div></div>
+        </div>
+
+        <!-- Day 36 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 36</div>
+                <div class="card-date">21 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">ল.সা.গু.-১</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 24</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Verb Basic</div></div>
+        </div>
+
+        <!-- Day 37 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 37</div>
+                <div class="card-date">22 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">ল.সা.গু.-২</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 25</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Verb Practice</span></div></div>
+        </div>
+
+        <!-- Day 38 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 38</div>
+                <div class="card-date">23 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">ল.সা.গু.-৩</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 26</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Verb Practice</span></div></div>
+        </div>
+
+        <!-- Day 39 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 39</div>
+                <div class="card-date">24 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">ল.সা.গু.-৪</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 26</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Verb Practice</span></div></div>
+        </div>
+
+        <!-- Day 40 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 40</div>
+                <div class="card-date">25 Jun 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">ল.সা.গু. প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 27</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Verb Practice</span></div></div>
+        </div>
+
+        <!-- Day 41 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 41</div>
+                <div class="card-date">26 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">ল.সা.গু. প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 27</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-exam">Verb Exam</span></div></div>
+        </div>
+
+        <!-- Day 42 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 42</div>
+                <div class="card-date">27 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">ল.সা.গু. প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 28</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Adjective Basic</div></div>
+        </div>
+
+        <!-- Day 43 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 43</div>
+                <div class="card-date">28 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">ল.সা.গু. প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 29</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Adjective Basic</div></div>
+        </div>
+
+        <!-- Day 44 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 44</div>
+                <div class="card-date">29 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-exam">ল.সা.গু. পরীক্ষা</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 29</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Adjective Basic</div></div>
+        </div>
+
+        <!-- Day 45 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 45</div>
+                <div class="card-date">30 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">অনুপাত-১</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 30</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Adjective Basic</div></div>
+        </div>
+
+        <!-- Day 46 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 46</div>
+                <div class="card-date">31 Jul 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">অনুপাত-২</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 30</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Adjective Basic</div></div>
+        </div>
+
+        <!-- Day 47 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 47</div>
+                <div class="card-date">01 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">অনুপাত-৩</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 31</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Adjective Practice</span></div></div>
+        </div>
+
+        <!-- Day 48 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 48</div>
+                <div class="card-date">02 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">অনুপাত প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 32</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Adjective Practice</span></div></div>
+        </div>
+
+        <!-- Day 49 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 49</div>
+                <div class="card-date">03 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">অনুপাত প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 33</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Adjective Practice</span></div></div>
+        </div>
+
+        <!-- Day 50 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 50</div>
+                <div class="card-date">04 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">অনুপাত প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 34</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Adjective Practice</span></div></div>
+        </div>
+
+        <!-- Day 51 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 51</div>
+                <div class="card-date">05 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">অনুপাত প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 35</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-exam">Adjective Exam</span></div></div>
+        </div>
+
+        <!-- Day 52 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 52</div>
+                <div class="card-date">06 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-exam">অনুপাত পরীক্ষা</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 35</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Article Basic</div></div>
+        </div>
+
+        <!-- Day 53 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 53</div>
+                <div class="card-date">07 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">গড়-১</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 36</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Article Basic</div></div>
+        </div>
+
+        <!-- Day 54 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 54</div>
+                <div class="card-date">08 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">গড়-২</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 36</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Article Practice</span></div></div>
+        </div>
+
+        <!-- Day 55 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 55</div>
+                <div class="card-date">09 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">গড় প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 37</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Article Practice</span></div></div>
+        </div>
+
+        <!-- Day 56 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 56</div>
+                <div class="card-date">10 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">গড় প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 37</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-exam">Article Exam</span></div></div>
+        </div>
+
+        <!-- Day 57 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 57</div>
+                <div class="card-date">11 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">গড় প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Part 38</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Adverb Basic</div></div>
+        </div>
+
+        <!-- Day 58 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 58</div>
+                <div class="card-date">12 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-exam">গড় পরীক্ষা</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Banglar Itishah + Prachin Juge Bangla</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Adverb Basic</div></div>
+        </div>
+
+        <!-- Day 59 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 59</div>
+                <div class="card-date">13 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value">মিশ্রন-১</div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Upomohadeshe Muslim Shashon</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value">Adverb Basic</div></div>
+        </div>
+
+        <!-- Day 60 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 60</div>
+                <div class="card-date">14 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">মিশ্রণ প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">British Amole Bangla</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Adverb Practice</span></div></div>
+        </div>
+
+        <!-- Day 61 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 61</div>
+                <div class="card-date">15 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-practice">মিশ্রণ প্র্যাকটিস</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Pakishthani Amol</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-practice">Adverb Practice</span></div></div>
+        </div>
+
+        <!-- Day 62 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-badge">DAY 62</div>
+                <div class="card-date">16 Aug 2026</div>
+            </div>
+            <div class="card-row"><div class="card-label">MATH</div><div class="card-value"><span class="status-exam">মিশ্রণ পরীক্ষা</span></div></div>
+            <div class="card-row"><div class="card-label">GK</div><div class="card-value gk-text">Muktijuddho</div></div>
+            <div class="card-row"><div class="card-label">ENGLISH</div><div class="card-value"><span class="status-exam">Adverb Exam</span></div></div>
+        </div>
+
+    </div>
+
+</body>
+</html>
